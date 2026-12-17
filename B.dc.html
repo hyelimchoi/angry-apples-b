@@ -891,9 +891,9 @@ html{scroll-behavior:auto}
 
 <section class="ag bx-split ag-hero" id="w-ask" data-hero="" aria-labelledby="w-ag-t">
 <div class="ag-main">
-<h1 class="ag-t" id="w-ag-t"><span class="bx-hl"><span>What’s making</span></span><span class="bx-hl"><span>you <em class="ag-cyc">angry?</em></span></span></h1>
-<p class="ag-sub">Tell us what isn’t working. Our strategist replies with how we’d fix it.</p>
-<div class="ag-box cv">
+<h1 class="ag-t" id="w-ag-t" style="font-family: &quot;Inter Tight&quot;"><span class="bx-hl"><span>What’s making</span></span><span class="bx-hl"><span>you <em class="ag-cyc">angry?</em></span></span></h1>
+
+<p class="ag-sub" style="line-height: 1.8">Tell us what isn’t working. Our strategist replies with how we’d fix it.</p><div class="ag-box cv">
 <sc-if value="{{agAsk}}" hint-placeholder-val="{{true}}">
 <form class="cp" novalidate="" onSubmit="{{agGo}}">
 <label class="cp-field"><span class="ag-sr">Describe your problem</span><input class="ag-in cp-in" id="w-ag-q" type="text" autocomplete="off" placeholder=" "><span class="ag-ph" aria-hidden="true"></span></label>
@@ -928,7 +928,7 @@ html{scroll-behavior:auto}
 <span id="w-clients" style="position: absolute; top: -72px"></span>
 <div class="bx-qt">
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 28px">
-<blockquote class="quote" data-rv="zc"><span class="w" style="--i: 0">“I</span> <span class="w" style="--i: 1">was</span> <span class="w" style="--i: 2">not</span> <span class="w" style="--i: 3">dealing</span> <span class="w" style="--i: 4">with</span> <span class="w" style="--i: 5">your</span> <span class="w" style="--i: 6">run-of-the-mill</span> <span class="w" style="--i: 7">marketing</span> <span class="w" style="--i: 8">agency.”</span></blockquote>
+<blockquote class="quote" data-rv="zc" style="font-family: &quot;Inter Tight&quot;"><span class="w" style="--i: 0">“I</span> <span class="w" style="--i: 1">was</span> <span class="w" style="--i: 2">not</span> <span class="w" style="--i: 3">dealing</span> <span class="w" style="--i: 4">with</span> <span class="w" style="--i: 5">your</span> <span class="w" style="--i: 6">run-of-the-mill</span> <span class="w" style="--i: 7">marketing</span> <span class="w" style="--i: 8">agency.”</span></blockquote>
 <figcaption data-rv="up" style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 500; font-size: 17px">Keith Oh</span><span class="lead" style="font-size: 15px">CEO and founder, Bucketful</span></figcaption>
 </figure>
 </div>
@@ -949,9 +949,9 @@ html{scroll-behavior:auto}
 <p class="wwa-p" data-rv="zc" style="--d: 100">Angry Apples is a marketing and PR agency in New York. Since 2010 we have put brand, web, search, paid media and press under one team, so every campaign, page and pitch pulls in the same direction: results you can count.</p>
 </div>
 <div class="bx-stats">
-<div class="stat bx-ln" data-rv="up" style="--d: 200"><b data-count="11">00</b><span class="lead" data-shuf>Services, from brand and web to search, paid, email, influencer and PR</span></div>
-<div class="stat bx-ln" data-rv="up" style="--d: 320"><b data-count="71">00</b><span class="lead" data-shuf>Clients, including Verizon, ADP and Bloomberg</span></div>
-<div class="stat bx-ln" data-rv="up" style="--d: 440"><b data-count="5" data-pad="2">00</b><span class="lead" data-shuf>Awards, including an Edison Award gold</span></div>
+<div class="stat bx-ln" data-rv="up" style="--d: 200"><b data-count="11">00</b><span class="lead" data-shuf="">Services, from brand and web to search, paid, email, influencer and PR</span></div>
+<div class="stat bx-ln" data-rv="up" style="--d: 320"><b data-count="71">00</b><span class="lead" data-shuf="">Clients, including Verizon, ADP and Bloomberg</span></div>
+<div class="stat bx-ln" data-rv="up" style="--d: 440"><b data-count="5" data-pad="2">00</b><span class="lead" data-shuf="">Awards, including an Edison Award gold</span></div>
 </div>
 </section>
 
@@ -1054,7 +1054,7 @@ html{scroll-behavior:auto}
 </div>
 
 </div>
-</x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"></helmet></x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7812}}'>
 class Component extends DCLogic {
 componentDidMount() {
