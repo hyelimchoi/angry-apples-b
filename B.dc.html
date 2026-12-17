@@ -873,6 +873,8 @@ html{scroll-behavior:auto}
 [data-aa="w"] .bx-nums .bx-stats .stat{align-items:center!important}
 [data-aa="w"] .bx-nums .bx-stats .stat b{margin-left:0}
 [data-aa="w"] .bx-nums .bx-stats .stat .lead{margin-left:auto!important;margin-right:auto!important}
+[data-aa="w"] .fe-blk,[data-aa="w"] .fe-blk a,[data-aa="w"] .fe-blk span,[data-aa="w"] .fe-lab,[data-aa="w"] .fe-in input,[data-aa="w"] .fe-in button,[data-aa="w"] .fe-bot{font-weight:500!important}
+@media (min-width:961px){[data-aa="w"] .ag-chips{flex-wrap:nowrap}[data-aa="w"] .ag-chips .ag-chip{white-space:nowrap}}
 @media (max-width:960px){[data-aa="w"] .bx-nums{padding-bottom:clamp(56px,10vw,96px)}[data-aa="w"] .bx-nums .bx-stats{grid-template-columns:1fr;row-gap:28px;margin-top:40px}[data-aa="w"] .bx-nums .bx-stats .stat b{font-size:clamp(72px,24vw,120px)!important}}
 </style>
 </helmet>
@@ -918,7 +920,6 @@ html{scroll-behavior:auto}
 </div>
 </sc-if>
 </div>
-<p class="bx-up hc-top"><span class="bx-m"><span style="--i: 0">Marketing and PR agency</span></span><span class="hc-dot" aria-hidden="true"></span><span class="bx-m"><span style="--i: 1">New York, since 2010</span></span></p>
 </div>
 <a class="ag-scroll" href="#w-clients"><span>{{agHint}}</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a>
 </section>
@@ -956,7 +957,6 @@ html{scroll-behavior:auto}
 
 <section data-spy="services" class="bx-sec bx-svc bx-sep">
 <span id="w-services" style="position: absolute; top: -72px"></span>
-<div class="bx-head"><p class="bx-lab" data-rv="up"><span>Services</span></p><a class="bx-more" href="#w-contact">Talk to us <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
 <div class="bx-cols"><article class="bx-col bx-ln" data-rv="up" style="--d: 0">
 <h3 class="bx-ct" data-rv="zc">Brand &amp; Design</h3>
 <p class="bx-cp bx-g">A brand people remember, and a site that turns visits into leads.</p>
@@ -1421,7 +1421,7 @@ var ask = function (name) { return function () { self.setState({ topic: name, se
 var err = s.err || {};
 var d = new Date(s.now || Date.now()), hh = d.getHours(), mm = d.getMinutes();
 var AGP = ['The marketing agency we hired isn’t getting results.', 'Our product design just doesn’t feel right.', 'Our business strategy doesn’t fit anymore.', 'Nobody can find us on Google.', 'Our ads cost more than they bring in.', 'The press has never heard of us.'];
-var AGC = ['Our agency isn’t delivering', 'We’re invisible on Google', 'Ads are burning money', 'Our brand looks dated', 'No press coverage'];
+var AGC = ['Our agency isn’t delivering', 'We’re invisible on Google', 'Ads are burning money', 'Our brand looks dated'];
 var AGR = { agency: 'We hear that a lot. We start with an audit of what your current agency is doing and what it is costing you.', google: 'That is a search problem we fix every week, with technical SEO and content that ranks.', ads: 'Paid media should pay for itself. We rebuild campaigns around cost per lead, not clicks.', brand: 'Our brand and design team can refresh your identity and your site so they work as hard as you do.', press: 'Our PR team pitches the stories journalists want and gets your name in front of buyers.', strategy: 'Our strategists will look at your market, your numbers and your offer before we touch any channel.' };
 var AGT = { agency: 'Not sure yet', google: 'Search Engine Optimization', ads: 'Pay-Per-Click', brand: 'Brand Development', press: 'Public Relations', strategy: 'Business Strategy' };
 var agKind = function (q) { q = (q || '').toLowerCase(); if (/agency|hired|marketing company/.test(q)) return 'agency'; if (/google|seo|search|find us|invisible/.test(q)) return 'google'; if (/ad|ppc|money|cost|spend/.test(q)) return 'ads'; if (/design|brand|look|dated|logo|site/.test(q)) return 'brand'; if (/press|pr\b|news|media|coverage/.test(q)) return 'press'; return 'strategy'; };
