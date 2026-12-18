@@ -893,6 +893,10 @@ html{scroll-behavior:auto}
 [data-aa="w"] .bx-svc .bx-inc .bx-mut{font-size:15px}
 [data-aa="w"] .bx-svc .bx-inc .pick{min-height:clamp(52px,calc(var(--sh) * .085),84px)!important;font-size:min(1.5vw,calc(var(--sh) * .03),24px)!important}
 }
+/* aa-rev24: colour screens open through a mask while scrolling (circle, or a pill from the centre) */
+[data-aa="w"] .cm.cm-pin{height:calc(var(--sh) * 1.9)}
+[data-aa="w"] .cm.cm-pin>section{position:sticky;top:0}
+[data-aa="w"] .cm>section{will-change:clip-path}
 /* aa-rev23: loading screen. A white band opens on black and the line lands one word at a time */
 .aa-ld{position:fixed;inset:0;z-index:99999;background:#0b0b0c;display:flex;align-items:center;transition:opacity .45s ease}
 .aa-ld.end{opacity:0;pointer-events:none}

@@ -913,6 +913,10 @@ html{scroll-behavior:auto}
 [data-aa="w"] .bx-svc .bx-inc .bx-mut{font-size:15px}
 [data-aa="w"] .bx-svc .bx-inc .pick{min-height:clamp(52px,calc(var(--sh) * .085),84px)!important;font-size:min(1.5vw,calc(var(--sh) * .03),24px)!important}
 }
+/* aa-rev24: colour screens open through a mask while scrolling (circle, or a pill from the centre) */
+[data-aa="w"] .cm.cm-pin{height:calc(var(--sh) * 1.9)}
+[data-aa="w"] .cm.cm-pin>section{position:sticky;top:0}
+[data-aa="w"] .cm>section{will-change:clip-path}
 /* aa-rev23: loading screen. A white band opens on black and the line lands one word at a time */
 .aa-ld{position:fixed;inset:0;z-index:99999;background:#0b0b0c;display:flex;align-items:center;transition:opacity .45s ease}
 .aa-ld.end{opacity:0;pointer-events:none}
@@ -974,6 +978,7 @@ html{scroll-behavior:auto}
 <a class="ag-scroll" href="#w-clients"><span>{{agHint}}</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a>
 </section>
 
+<div class="cm" data-cm="circle">
 <section data-spy="clients" class="bx-sec bx-cli">
 <span id="w-clients" style="position: absolute; top: -72px"></span>
 <div class="bx-qt">
@@ -990,16 +995,20 @@ html{scroll-behavior:auto}
 </div>
 </div>
 </section>
+</div>
 
 
 
+<div class="cm" data-cm="pill">
 <section class="bx-sec bx-c bx-nums bx-who">
 <div class="wwa">
 <p class="bx-lab" data-rv="up"><span>Who we are</span></p>
 <p class="wwa-p" data-rv="zc" style="--d: 100">Angry Apples is a marketing and PR agency in New York. Since 2010 we have put brand, web, search, paid media and press under one team, so every campaign, page and pitch pulls in the same direction: results you can count.</p>
 </div>
 </section>
+</div>
 
+<div class="cm" data-cm="circle">
 <section class="n3" data-n3="" aria-label="Angry Apples in numbers">
 <div class="n3-st">
 <div class="n3-i"><b data-n3c="11">11</b><p class="wwa-p n3-p">Services, from brand and web to search, paid, email, influencer and PR</p></div>
@@ -1007,6 +1016,7 @@ html{scroll-behavior:auto}
 <div class="n3-i"><b data-n3c="5">05</b><p class="wwa-p n3-p">Awards, including an Edison Award gold</p></div>
 </div>
 </section>
+</div>
 
 <section data-spy="services" class="bx-sec bx-svc bx-sep">
 <span id="w-services" style="position: absolute; top: -72px"></span>
@@ -1354,6 +1364,24 @@ if (this.rm) { el.textContent = fmt(to); return; }
 var id = el.czId || 0; function f(now) { if ((el.czId || 0) !== id) return; if (!t0) t0 = now; var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3); el.textContent = fmt(Math.round(to * e)); if (t < 1) requestAnimationFrame(f); }
 requestAnimationFrame(f);
 }
+cmTick(root, ih) {
+var W = root.querySelectorAll('[data-cm]'), live = this.live() && !this.rm, i, w, sec, r, p, e, pin, iw = window.innerWidth;
+for (i = 0; i < W.length; i++) {
+w = W[i]; sec = w.querySelector('section'); if (!sec) continue;
+if (!live) { if (w.cmOn) { w.cmOn = 0; w.classList.remove('cm-pin'); sec.style.clipPath = ''; w.cmP = undefined; } continue; }
+w.cmOn = 1;
+pin = iw > 960 && sec.offsetHeight <= ih + 4;
+if (w.classList.contains('cm-pin') !== pin) w.classList.toggle('cm-pin', pin);
+r = w.getBoundingClientRect();
+if (r.top > ih + 40 || r.bottom < -40) { w.cmP = r.top > ih ? 0 : 1; continue; }
+p = pin ? (ih * .7 - r.top) / (ih * .7 + (r.height - sec.offsetHeight) * .5) : (ih * .95 - r.top) / (ih * .7);
+p = Math.min(1, Math.max(0, p)); w.cmP = p;
+e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+if (p >= 1) { sec.style.clipPath = ''; continue; }
+if (w.getAttribute('data-cm') === 'pill') sec.style.clipPath = 'inset(' + ((1 - e) * 22).toFixed(2) + '% ' + ((1 - e) * 44).toFixed(2) + '% round ' + Math.round((1 - e) * 600) + 'px)';
+else sec.style.clipPath = 'circle(' + (e * Math.sqrt(iw * iw + ih * ih) / 2 + 2).toFixed(1) + 'px at 50% ' + (pin ? '50%' : '45%') + ')';
+}
+}
 n3Tick(root, ih) {
 var sec = root.querySelector('[data-n3]'); if (!sec) return;
 var live = this.live() && !this.rm;
@@ -1361,7 +1389,7 @@ if (sec.classList.contains('n3-live') !== live) sec.classList.toggle('n3-live', 
 if (!live) return;
 var it = sec.querySelectorAll('.n3-i'), self = this, k, r, e, vis;
 for (k = 0; k < it.length; k++) {
-e = it[k]; r = e.getBoundingClientRect(); vis = r.top < ih * .82 && r.bottom > ih * .1;
+e = it[k]; r = e.getBoundingClientRect(); vis = r.top < ih * .82 && r.bottom > ih * .1 && !(sec.parentNode.cmP < .72);
 if (e.n3on) { if (r.bottom < -60 || r.top > ih + 60) { e.n3on = 0; e.n3id = (e.n3id || 0) + 1; e.classList.remove('on'); } continue; }
 if (!vis) continue;
 e.n3on = 1; e.n3id = (e.n3id || 0) + 1;
@@ -1403,6 +1431,7 @@ var line = ih * 0.4, key = '';
 for (i = 0; i < this.spy.length; i++) { r = this.spy[i].getBoundingClientRect(); if (r.top <= line && r.bottom > line) { key = this.spy[i].getAttribute('data-spy'); break; } }
 if (key !== this.key) { this.key = key; this.navs.forEach(function (a) { if (key && a.getAttribute('data-nav') === key) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
 for (i = 0; i < this.counts.length; i++) { e = this.counts[i]; r = e.getBoundingClientRect(); if (e.cz) { if (this.live() && !this.rm && (r.bottom < -80 || r.top > ih + 80)) { e.cz = 0; e.czId = (e.czId || 0) + 1; e.classList.remove('cz-on'); e.textContent = '00'; } continue; } if (r.top < ih * .88 && r.bottom > 0) this.count(e); }
+this.cmTick(root, ih);
 this.n3Tick(root, ih);
 if (!this.live() || this.rm) return;
 for (i = 0; i < this.rv.length; i++) { e = this.rv[i]; r = e.getBoundingClientRect(); if (e.classList.contains('in')) { if (r.bottom < -120 || r.top > ih + 120) e.classList.remove('in'); continue; } if (r.top < ih * 0.9 && r.bottom > 0) { e.classList.add('in'); this.zin(e); } }
