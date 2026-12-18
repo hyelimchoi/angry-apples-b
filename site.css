@@ -929,3 +929,5 @@ html{scroll-behavior:auto}
 [data-aa="w"] .pg-res{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px;margin-bottom:24px}
 [data-aa="w"] .pg-res dd{font-weight:500;font-size:clamp(44px,5.4vw,96px);line-height:.9;letter-spacing:-.05em;color:#370f61;margin-bottom:10px}
 [data-aa="w"] .pg-res dt{font-size:15px;color:#232246;margin:0}
+[data-aa="w"] .pg-cell .lg{max-width:100%}
+[data-aa="w"] .pg-back{min-height:44px}

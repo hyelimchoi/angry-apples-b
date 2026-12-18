@@ -18,6 +18,4 @@
     var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -6% 0px' });
     els.forEach(function (e) { if (e.closest('.fe')) e.classList.add('in'); else io.observe(e); });
   } else els.forEach(function (e) { e.classList.add('in'); });
-  var sign = document.querySelector('.fe-in');
-  if (sign && window.AAForms) window.AAForms.signup(sign);
 })();
