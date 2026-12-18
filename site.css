@@ -661,7 +661,7 @@ a.bx-row:hover .bx-rt{transform:none}
 .armed .bx-stats .stat b{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform 1s var(--e)}
 .armed .bx-stats .stat b.cz-on{opacity:1;transform:none}
 /* sharp corners everywhere: buttons, chips, inputs, chat bubbles */
-[data-aa="w"] .cp,[data-aa="w"] .cp-send,[data-aa="w"] .ag .ag-chip,[data-aa="w"] .cv-me p,[data-aa="w"] .cv-av,[data-aa="w"] .sec-cta .fld,[data-aa="w"] .fe-in,[data-aa="w"] .btn{border-radius:0!important}
+[data-aa="w"] .cp,[data-aa="w"] .cp-send,[data-aa="w"] .ag .ag-chip,[data-aa="w"] .cv-av,[data-aa="w"] .sec-cta .fld,[data-aa="w"] .fe-in,[data-aa="w"] .btn{border-radius:0!important}
 /* one input style: white box, hairline border, no shadow */
 [data-aa="w"] .cp,[data-aa="w"] .sec-cta .fld,[data-aa="w"] .fe-in{background:#fff!important;border:1px solid #d2d2d7!important;box-shadow:none!important;transition:border-color .25s}
 [data-aa="w"] .cp:focus-within,[data-aa="w"] .sec-cta .fld:focus-visible,[data-aa="w"] .fe-in:focus-within{border-color:#1d1d1f!important;box-shadow:none!important}
