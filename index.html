@@ -917,6 +917,11 @@ html{scroll-behavior:auto}
 [data-aa="w"] .cm.cm-pin{height:calc(var(--sh) * 1.9)}
 [data-aa="w"] .cm.cm-pin>section{position:sticky;top:0}
 [data-aa="w"] .cm>section{will-change:clip-path}
+/* aa-rev25: TechText on the hero title (canvas port of the React Bits component, kept light) */
+.aa-tt{position:absolute;z-index:1;touch-action:pan-y;-webkit-user-select:none;user-select:none;opacity:0;transition:opacity .5s ease}
+.aa-tt.on{opacity:1}
+.aa-tt canvas{display:block;width:100%;height:100%}
+[data-aa="w"] h1.ag-t.tt-on,[data-aa="w"] h1.ag-t.tt-on *{-webkit-text-fill-color:transparent}
 /* aa-rev23: loading screen. A white band opens on black and the line lands one word at a time */
 .aa-ld{position:fixed;inset:0;z-index:99999;background:#0b0b0c;display:flex;align-items:center;transition:opacity .45s ease}
 .aa-ld.end{opacity:0;pointer-events:none}
@@ -1134,7 +1139,7 @@ if (self.raf) return; self.raf = requestAnimationFrame(function () { self.raf = 
 this.onResize = function () { self.sync(); if (self.htSize) self.htSize(); };
 window.addEventListener('scroll', this.onScroll, { passive: true });
 window.addEventListener('resize', this.onResize);
-this.intro(); this.agType(); this.smooth(); this.magnet(); this.orb(); this.speed(); this.ht(); this.zsplit(); this.gooInit(); this.gooTick();
+this.intro(); this.tech(); this.agType(); this.smooth(); this.magnet(); this.orb(); this.speed(); this.ht(); this.zsplit(); this.gooInit(); this.gooTick();
 this.ck = setInterval(function () { if (!document.hidden) self.setState({ now: Date.now() }); }, 15000);
 setTimeout(function () { self.sync(); }, 80);
 } catch (e) {}
@@ -1402,10 +1407,158 @@ setTimeout(function () { if (el.n3id !== id) return; el.classList.add('on'); req
 })(e, e.n3id, window.innerWidth > 960 ? k * 650 : 0);
 }
 }
+tech() {
+var comp = this, root = this.dom(), h1 = root && root.querySelector('h1.ag-t');
+if (!h1 || this.ttOn || !window.IntersectionObserver) return;
+var box = document.createElement('div'), canvas = document.createElement('canvas'), ctx = canvas.getContext('2d'), probe = document.createElement('canvas').getContext('2d');
+if (!ctx || !probe) return;
+this.ttOn = 1;
+var S = { solid: true, dash: [4, 2], stroke: 1.5, specks: 15, accent: '#c6c6c6', bounce: .4, speed: 1, pad: 44, labels: true };
+var LABEL = '10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', SPRING = 320, KICK = .62;
+box.className = 'aa-tt'; box.setAttribute('aria-hidden', 'true'); box.appendChild(canvas); document.body.appendChild(box);
+var rm = this.rm, dpr = 1, W = 1, H = 1, raf = 0, last = 0, lastM = -1e9, alive = true, visible = true, shown = false, key = '', glyphs = [], word = null, clock = 0, pulse = 0, placed = false, dragging = -1, cursor = '', kicks = [];
+var press = { x: 0, y: 0, time: 0, index: -1 }, pointer = { x: 0, y: 0, inside: false }, grab = { x: 0, y: 0 }, lens = { x: 0, y: 0 }, frame = { x1: 0, y1: 0, x2: 0, y2: 0, alpha: 0, index: -1 };
+function approach(c, t, dt, sec) { return c + (t - c) * (1 - Math.exp(-dt / sec)); }
+function noise() { var h = 2166136261, i; for (i = 0; i < arguments.length; i++) { h = Math.imul(h ^ (arguments[i] | 0), 16777619); h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; } return (h >>> 0) / 4294967296; }
+function signed(v) { return v > 0 ? '+' + v : v < 0 ? '\u2212' + (-v) : '0'; }
+function crisp(v) { return (Math.round(v * dpr) + .5) / dpr; }
+function setFont(c, m) { c.font = m.weight + ' ' + m.size + 'px ' + m.family; if ('letterSpacing' in c) c.letterSpacing = m.ls + 'px'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; }
+function measure() {
+var cs = getComputedStyle(h1), hr = h1.getBoundingClientRect(), P = S.pad, PX = Math.max(0, Math.min(S.pad, hr.left, document.documentElement.clientWidth - hr.right)), em = h1.querySelector('.ag-cyc'), out = [], L = h1.querySelectorAll('.bx-hl > span'), i, rg, rr, lr, t;
+for (i = 0; i < L.length; i++) { rg = document.createRange(); rg.selectNodeContents(L[i]); rr = rg.getBoundingClientRect(); lr = L[i].getBoundingClientRect(); t = L[i].textContent; out.push({ text: t, x: rr.left - hr.left + PX, top: lr.top - hr.top + P, h: lr.height, acc: em && L[i].contains(em) ? t.indexOf(em.textContent) : -1 }); }
+return { size: parseFloat(cs.fontSize) || 80, ls: parseFloat(cs.letterSpacing) || 0, weight: cs.fontWeight, family: cs.fontFamily, ink: cs.color, ink2: em ? getComputedStyle(em).color : cs.color, lines: out, left: hr.left + window.scrollX - PX, top: hr.top + window.scrollY - P, w: hr.width + PX * 2, h: hr.height + P * 2 };
+}
+function sprite(m, g, stroke) {
+var pad = Math.ceil(S.stroke * 2 + 4), left = g.box.x1 - pad, top = g.box.y1 - pad, w = g.box.x2 - g.box.x1 + pad * 2, h = g.box.y2 - g.box.y1 + pad * 2, im = document.createElement('canvas'), c;
+im.width = Math.max(1, Math.ceil(w * dpr)); im.height = Math.max(1, Math.ceil(h * dpr)); c = im.getContext('2d');
+if (!c) return { image: im, left: left, top: top };
+c.setTransform(dpr, 0, 0, dpr, -left * dpr, -top * dpr); setFont(c, m);
+if (stroke) { c.lineJoin = 'round'; c.lineWidth = S.stroke * 2; c.strokeStyle = g.ink; if (!S.solid) c.setLineDash(S.dash); c.strokeText(g.char, g.x, g.base); c.setLineDash([]); c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.fillText(g.char, g.x, g.base); }
+else { c.fillStyle = g.ink; c.fillText(g.char, g.x, g.base); }
+return { image: im, left: left, top: top };
+}
+function layout(m) {
+var k = [m.size, m.ls, m.weight, m.family, m.ink, m.ink2, Math.round(m.w), Math.round(m.h), dpr].concat(m.lines.map(function (l) { return l.text + Math.round(l.x) + ',' + Math.round(l.top); })).join('|');
+if (k === key && word) return; key = k;
+W = Math.max(1, Math.round(m.w)); H = Math.max(1, Math.round(m.h));
+if (canvas.width !== Math.round(W * dpr)) canvas.width = Math.round(W * dpr);
+if (canvas.height !== Math.round(H * dpr)) canvas.height = Math.round(H * dpr);
+var prev = glyphs, fa, asc, desc, L = 1e9, R = -1e9, T = 1e9, B = -1e9, ys = [];
+glyphs = []; setFont(probe, m); fa = probe.measureText('Hg'); asc = fa.fontBoundingBoxAscent || m.size * .95; desc = fa.fontBoundingBoxDescent || m.size * .25;
+m.lines.forEach(function (line, li) {
+var base = line.top + (line.h - (asc + desc)) / 2 + asc, chars = Array.from(line.text), prefix = '';
+ys.push(base - m.size * .34);
+chars.forEach(function (ch, i) {
+prefix += ch; var own = probe.measureText(ch), gx = line.x + probe.measureText(prefix).width - own.width;
+if (!ch.trim()) return;
+var g = { char: ch, x: gx, base: base, id: li * 1000 + i, ink: line.acc >= 0 && i >= line.acc ? m.ink2 : m.ink, box: { x1: gx - own.actualBoundingBoxLeft, y1: base - own.actualBoundingBoxAscent, x2: gx + own.actualBoundingBoxRight, y2: base + own.actualBoundingBoxDescent } };
+var kept = prev[glyphs.length], same = kept && kept.id === g.id && kept.char === ch;
+g.offset = same ? kept.offset : { x: 0, y: 0 }; g.velocity = same ? kept.velocity : { x: 0, y: 0 }; g.outline = same ? kept.outline : 0;
+g.fill = sprite(m, g, false); g.dashes = sprite(m, g, true); glyphs.push(g);
+L = Math.min(L, g.box.x1); R = Math.max(R, g.box.x2); T = Math.min(T, g.box.y1); B = Math.max(B, g.box.y2);
+});
+});
+word = { size: m.size, left: L, right: R, top: T, bottom: B, ys: ys.length ? ys : [H / 2] };
+if (dragging >= glyphs.length) dragging = -1; if (frame.index >= glyphs.length) frame.index = -1;
+}
+function glyphAt(x, y) {
+var best = -1, bd = 1e9; glyphs.forEach(function (g, i) { var x1 = g.box.x1 + g.offset.x, x2 = g.box.x2 + g.offset.x, y1 = g.box.y1 + g.offset.y, y2 = g.box.y2 + g.offset.y, dx = x < x1 ? x1 - x : x > x2 ? x - x2 : 0, dy = y < y1 ? y1 - y : y > y2 ? y - y2 : 0, d = Math.hypot(dx, dy * 1.5); if (d < bd) { bd = d; best = i; } });
+return bd < 26 ? best : -1;
+}
+function blit(art, dx, dy) { ctx.drawImage(art.image, Math.round((art.left + dx) * dpr), Math.round((art.top + dy) * dpr)); }
+function perim(d, w, h) { var P = 2 * (w + h); d = ((d % P) + P) % P; if (d < w) return [frame.x1 + d, frame.y1, 0, -1]; d -= w; if (d < h) return [frame.x2, frame.y1 + d, 1, 0]; d -= h; if (d < w) return [frame.x2 - d, frame.y2, 0, 1]; d -= w; return [frame.x1, frame.y2 - d, -1, 0]; }
+function drawSpecks(a) {
+var w = frame.x2 - frame.x1, h = frame.y2 - frame.y1; if (w < 2 || h < 2) return;
+var P = 2 * (w + h), seed = frame.index + 1, grid = 3, k, j, i;
+ctx.fillStyle = S.accent; ctx.strokeStyle = S.accent;
+for (k = 0; k < S.specks; k++) {
+var period = .5 + noise(seed, k, 11) * 1.2, t = pulse / period + noise(seed, k, 17), cycle = Math.floor(t), life = t - cycle; if (life > .7) continue;
+var pp = perim(noise(seed, k, cycle) * P, w, h), pick = noise(seed, k, cycle, 2), size = pick < .46 ? 2 : pick < .7 ? 3 : pick < .84 ? 5 : pick < .94 ? 8 : 11, large = size >= 8, out = (large ? 9 : 4) + Math.floor(noise(seed, k, cycle, 1) * 5) * grid;
+var x = frame.x1 + Math.round((pp[0] + pp[2] * out - frame.x1) / grid) * grid, y = frame.y1 + Math.round((pp[1] + pp[3] * out - frame.y1) / grid) * grid, tone = noise(seed, k, cycle, 3), blink = life < .06 || (life > .32 && life < .36) ? .35 : 1;
+var left = Math.round(x - size / 2), top = Math.round(y - size / 2);
+ctx.globalAlpha = a * (large ? .3 + .4 * tone : .3 + .6 * tone) * blink;
+if (tone < .26 || (large && tone < .78)) { ctx.strokeRect(left + .5, top + .5, size, size); if (large && tone > .5) ctx.fillRect(Math.round(x) - 1, Math.round(y) - 1, 2, 2); } else ctx.fillRect(left, top, size, size);
+}
+for (j = 0; j < 2; j++) { var head = (pulse * .42 * S.speed + j * .5) * P; for (i = 0; i < 4; i++) { var q = perim(head - i * 6, w, h), sz = i === 0 ? 3 : 2; ctx.globalAlpha = a * [.95, .55, .32, .16][i]; ctx.fillRect(Math.round(q[0] - sz / 2), Math.round(q[1] - sz / 2), sz, sz); } }
+ctx.globalAlpha = 1;
+}
+function drawFrame() {
+var g = glyphs[frame.index]; if (!g || frame.alpha < .01) return;
+var a = frame.alpha, x1 = crisp(frame.x1), y1 = crisp(frame.y1), x2 = crisp(frame.x2), y2 = crisp(frame.y2), moved = Math.hypot(g.offset.x, g.offset.y);
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = S.accent; ctx.strokeStyle = S.accent; ctx.lineWidth = 1;
+if (moved > 1) { var hx = (g.box.x1 + g.box.x2) / 2, hy = (g.box.y1 + g.box.y2) / 2; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + g.offset.x, hy + g.offset.y); ctx.setLineDash([3, 4]); ctx.globalAlpha = .45 * a; ctx.stroke(); ctx.setLineDash([]); ctx.beginPath(); ctx.rect(Math.round(hx) - 2, Math.round(hy) - 2, 4, 4); ctx.globalAlpha = .7 * a; ctx.fill(); }
+ctx.beginPath(); ctx.rect(x1, y1, x2 - x1, y2 - y1); ctx.globalAlpha = .5 * a; ctx.stroke();
+ctx.beginPath(); [[x1, y1], [x2, y1], [x2, y2], [x1, y2]].forEach(function (c) { ctx.rect(Math.round(c[0]) - 2, Math.round(c[1]) - 2, 5, 5); }); ctx.globalAlpha = .95 * a; ctx.fill(); ctx.globalAlpha = 1;
+if (S.specks > 0) drawSpecks(a);
+if (S.labels) { ctx.font = LABEL; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillStyle = S.accent; ctx.globalAlpha = .9 * a; ctx.fillText(moved > 1 ? signed(Math.round(g.offset.x)) + ', ' + signed(Math.round(-g.offset.y)) : g.char + '  ' + Math.round(g.box.x2 - g.box.x1) + ' \u00d7 ' + Math.round(g.box.y2 - g.box.y1), Math.round(frame.x1), Math.round(frame.y1) - 7); ctx.globalAlpha = 1; }
+ctx.setTransform(1, 0, 0, 1, 0, 0);
+}
+function kick(index) { var st = (word ? word.size : 120) * 11, d, v; kicks.push({ index: index, at: pulse, velocity: st }); for (d = 1; d < glyphs.length; d++) { v = st * Math.pow(KICK, d); if (v < 30) break; [index - d, index + d].forEach(function (j) { if (j >= 0 && j < glyphs.length) kicks.push({ index: j, at: pulse + d * .055, velocity: v }); }); } }
+function destroy() { alive = false; cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener('resize', wake); if (box.parentNode) box.parentNode.removeChild(box); h1.classList.remove('tt-on'); comp.ttOn = 0; }
+function tick(now) {
+raf = 0; if (!alive) return;
+if (!document.body.contains(h1) || comp.dead) { destroy(); return; }
+var dt = Math.min(.05, Math.max(.001, (now - last) / 1000)), k, m; last = now;
+if (now - lastM > 150 || !word) { lastM = now; dpr = Math.min(window.devicePixelRatio || 1, 2); m = measure(); box.style.left = m.left + 'px'; box.style.top = m.top + 'px'; box.style.width = m.w + 'px'; box.style.height = m.h + 'px'; layout(m); if (!shown && glyphs.length) { shown = true; h1.classList.add('tt-on'); box.classList.add('on'); } }
+if (!word) { raf = requestAnimationFrame(tick); return; }
+var damping = 2 * Math.sqrt(SPRING) * (1 - S.bounce * .96), sweeping = !rm && !pointer.inside && dragging < 0, tx = pointer.x, ty = pointer.y, ph;
+if (sweeping) clock += dt * S.speed; pulse += dt;
+if (sweeping) { ph = clock * .45; tx = word.left + (word.right - word.left) * (.5 - .5 * Math.cos(ph)); ty = word.ys[Math.floor(ph / Math.PI) % word.ys.length]; }
+var active = pointer.inside || sweeping || dragging >= 0;
+if (active && !placed) { lens.x = tx; lens.y = ty; }
+if (active) { var lag = pointer.inside ? .05 : .22; lens.x = approach(lens.x, tx, dt, lag); lens.y = approach(lens.y, ty, dt, lag); }
+placed = active;
+for (k = kicks.length - 1; k >= 0; k--) { if (kicks[k].at > pulse) continue; if (glyphs[kicks[k].index]) glyphs[kicks[k].index].velocity.y -= kicks[k].velocity; kicks.splice(k, 1); }
+glyphs.forEach(function (g, i) {
+if (i === dragging) { g.offset.x = approach(g.offset.x, pointer.x - grab.x, dt, .03); g.offset.y = approach(g.offset.y, pointer.y - grab.y, dt, .03); g.velocity.x = 0; g.velocity.y = 0; return; }
+var o = g.offset, v = g.velocity;
+if (Math.abs(o.x) < .05 && Math.abs(o.y) < .05 && Math.hypot(v.x, v.y) < .5) { o.x = 0; o.y = 0; v.x = 0; v.y = 0; return; }
+v.x += (-SPRING * o.x - damping * v.x) * dt; v.y += (-SPRING * o.y - damping * v.y) * dt; o.x += v.x * dt; o.y += v.y * dt;
+});
+var focus = dragging >= 0 ? dragging : active ? glyphAt(lens.x, lens.y) : -1;
+if (focus >= 0) {
+var fg = glyphs[focus], bx1 = fg.box.x1 + fg.offset.x - 6, by1 = fg.box.y1 + fg.offset.y - 6, bx2 = fg.box.x2 + fg.offset.x + 6, by2 = fg.box.y2 + fg.offset.y + 6, gl = focus === dragging ? .02 : .08;
+if (frame.index < 0 || frame.alpha < .02) { frame.x1 = bx1; frame.y1 = by1; frame.x2 = bx2; frame.y2 = by2; }
+frame.x1 = approach(frame.x1, bx1, dt, gl); frame.y1 = approach(frame.y1, by1, dt, gl); frame.x2 = approach(frame.x2, bx2, dt, gl); frame.y2 = approach(frame.y2, by2, dt, gl); frame.index = focus;
+}
+frame.alpha = approach(frame.alpha, focus >= 0 ? 1 : 0, dt, .1);
+glyphs.forEach(function (g, i) { g.outline = approach(g.outline, i === focus && i !== dragging ? 1 : 0, dt, .09); });
+var hov = focus >= 0 && pointer.inside, nc = dragging >= 0 ? 'grabbing' : hov ? 'grab' : '';
+if (nc !== cursor) { cursor = nc; box.style.cursor = nc; }
+ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, canvas.width, canvas.height);
+glyphs.forEach(function (g) { var mv = Math.hypot(g.offset.x, g.offset.y); if (mv > 1) { ctx.globalAlpha = Math.min(1, mv / 24) * .55; blit(g.dashes, 0, 0); ctx.globalAlpha = 1; } });
+glyphs.forEach(function (g) {
+if (g.outline < .999) { ctx.globalAlpha = 1 - g.outline; blit(g.fill, g.offset.x, g.offset.y); }
+if (g.outline > .001) { ctx.globalAlpha = g.outline; blit(g.dashes, g.offset.x, g.offset.y); }
+ctx.globalAlpha = 1;
+});
+drawFrame();
+if (visible && alive) raf = requestAnimationFrame(tick);
+}
+function wake() { if (raf || !visible || !alive) return; last = performance.now(); lastM = -1e9; raf = requestAnimationFrame(tick); }
+function locate(e) { var r = box.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; }
+box.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' && dragging < 0) return; locate(e); pointer.inside = true; wake(); }, { passive: true });
+box.addEventListener('pointerleave', function () { if (dragging >= 0) return; pointer.inside = false; }, { passive: true });
+box.addEventListener('pointerdown', function (e) {
+locate(e); var mouse = e.pointerType === 'mouse', idx = mouse && e.button !== 0 ? -1 : glyphAt(pointer.x, pointer.y);
+press.x = pointer.x; press.y = pointer.y; press.time = performance.now(); press.index = idx;
+if (mouse && idx >= 0) { pointer.inside = true; dragging = idx; grab.x = pointer.x - glyphs[idx].offset.x; grab.y = pointer.y - glyphs[idx].offset.y; if (box.setPointerCapture) box.setPointerCapture(e.pointerId); }
+wake();
+}, { passive: true });
+function up(e) {
+if (dragging >= 0) { dragging = -1; if (box.releasePointerCapture) try { box.releasePointerCapture(e.pointerId); } catch (x) {} var r = box.getBoundingClientRect(); pointer.inside = e.pointerType === 'mouse' && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }
+if (e.type === 'pointerup' && press.index >= 0 && !rm && performance.now() - press.time < 450) { var r2 = box.getBoundingClientRect(); if (Math.hypot(e.clientX - r2.left - press.x, e.clientY - r2.top - press.y) < 6) kick(press.index); }
+press.index = -1; wake();
+}
+box.addEventListener('pointerup', up, { passive: true }); box.addEventListener('pointercancel', up, { passive: true });
+var io = new IntersectionObserver(function (es) { visible = es[0].isIntersecting; wake(); }); io.observe(h1);
+window.addEventListener('resize', wake, { passive: true });
+setTimeout(function () { if (document.fonts && document.fonts.ready) document.fonts.ready.then(wake, wake); else wake(); }, 1700);
+}
 intro() {
 if (this.rm || !this.live() || document.querySelector('.aa-ld')) return;
 try { if (sessionStorage.getItem('aaLd')) return; sessionStorage.setItem('aaLd', '1'); } catch (e) {}
-var W = ['Marketing', 'that gets', 'results.'], H = ['16vh', '34vh', '58vh'], d = document.createElement('div'), b = document.createElement('div'), n = 0, yr = new Date().getFullYear();
+var W = ['Marketing', 'that gets', 'results.'], H = ['42vh', '58vh', '76vh'], d = document.createElement('div'), b = document.createElement('div'), n = 0, yr = new Date().getFullYear();
 d.className = 'aa-ld'; d.setAttribute('aria-hidden', 'true'); b.className = 'aa-ld-b'; d.appendChild(b); document.body.appendChild(d);
 function show() {
 if (n >= W.length) { b.style.height = '100vh'; setTimeout(function () { d.classList.add('end'); }, 760); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 1300); return; }

@@ -897,6 +897,11 @@ html{scroll-behavior:auto}
 [data-aa="w"] .cm.cm-pin{height:calc(var(--sh) * 1.9)}
 [data-aa="w"] .cm.cm-pin>section{position:sticky;top:0}
 [data-aa="w"] .cm>section{will-change:clip-path}
+/* aa-rev25: TechText on the hero title (canvas port of the React Bits component, kept light) */
+.aa-tt{position:absolute;z-index:1;touch-action:pan-y;-webkit-user-select:none;user-select:none;opacity:0;transition:opacity .5s ease}
+.aa-tt.on{opacity:1}
+.aa-tt canvas{display:block;width:100%;height:100%}
+[data-aa="w"] h1.ag-t.tt-on,[data-aa="w"] h1.ag-t.tt-on *{-webkit-text-fill-color:transparent}
 /* aa-rev23: loading screen. A white band opens on black and the line lands one word at a time */
 .aa-ld{position:fixed;inset:0;z-index:99999;background:#0b0b0c;display:flex;align-items:center;transition:opacity .45s ease}
 .aa-ld.end{opacity:0;pointer-events:none}
