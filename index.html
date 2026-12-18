@@ -17,6 +17,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist:wght@300..700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap">
 <style>
 @font-face{font-family:'Pretendard';src:url(./assets/d58363ff7f163543aa00150d0381a750.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -375,7 +376,7 @@ details[open] summary:hover .pm{transform:rotate(135deg)}
 .fe-bot{grid-row:2!important;align-self:end!important}
 .fe-logo{grid-column:1/-1!important;grid-row:3!important;padding:0!important;align-self:end!important}
 @media (max-width:960px){.fe-info{grid-row:3!important}.fe-bot{grid-row:4!important}.fe-logo{grid-row:5!important}}
-.a{--hair:#d2d2d7;--gt:'Inter Tight','Helvetica Neue',Arial,sans-serif}
+.a{--hair:#d2d2d7;--gt:'Geist','Inter Tight','Helvetica Neue',Arial,sans-serif;--dt:'Bricolage Grotesque','Inter Tight','Helvetica Neue',Arial,sans-serif}
 [data-aa="w"] .bx-ln,[data-aa="w"] .bx-col,[data-aa="w"] .bx-cols,[data-aa="w"] .bx-inc .pick,[data-aa="w"] .bx-inc .picks,[data-aa="w"] .bx-stats .stat,[data-aa="w"] .faq details,[data-aa="w"] .faq [data-rv=rows]{border-color:var(--hair)!important}
 .bx-up{margin:0;font-family:'Manrope',system-ui,sans-serif;font-size:13px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;line-height:1.45;color:#1d1d1f;text-decoration:none}
 a.bx-up{transition:color .3s}a.bx-up:hover{color:#890149}
@@ -892,7 +893,7 @@ html{scroll-behavior:auto}
 [data-aa="w"] .n3{position:relative;background:#370f61;color:#fff;height:var(--sh);border:0}
 [data-aa="w"] .n3-st{box-sizing:border-box;height:var(--sh);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:var(--px);padding:0 var(--px);overflow:hidden}
 [data-aa="w"] .n3-i{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(16px,calc(var(--sh) * .04),44px)}
-[data-aa="w"] .n3-i b{display:block;font-family:"Inter Tight",var(--gt);font-weight:500;font-size:min(16vw,calc(var(--sh) * .3));line-height:.8;letter-spacing:-.06em;color:#fff;font-variant-numeric:tabular-nums}
+[data-aa="w"] .n3-i b{display:block;font-family:var(--dt);font-weight:500;font-size:min(16vw,calc(var(--sh) * .3));line-height:.8;letter-spacing:-.06em;color:#fff;font-variant-numeric:tabular-nums}
 [data-aa="w"] .n3-i .n3-p{color:#fff!important;text-align:center!important;max-width:19em;margin:0 auto!important;font-size:min(1.7vw,22px)}
 [data-aa="w"] .n3-i b{font-size:min(19vw,calc(var(--sh) * .36))}
 [data-aa="w"] .n3-i .n3-p{font-size:min(2.1vw,calc(var(--sh) * .036),30px);max-width:15em}
@@ -904,9 +905,9 @@ html{scroll-behavior:auto}
 @media (prefers-reduced-motion:reduce){[data-aa="w"] .n3.n3-live .n3-i b,[data-aa="w"] .n3.n3-live .n3-i .n3-p{transition:none!important;filter:none!important}}
 @media (min-width:961px){[data-aa="w"] .n3-st{align-items:start;align-content:center}[data-aa="w"] .n3-i{justify-content:flex-start}}
 @media (min-width:961px){
-[data-aa="w"] .bx-svc{padding-top:72px!important;padding-bottom:0!important;display:flex;flex-direction:column}
-[data-aa="w"] .bx-svc .bx-cols{flex:1 1 auto;min-height:calc(var(--sh) - 72px);border-top:0!important;border-bottom:0!important}
-[data-aa="w"] .bx-svc .bx-col{justify-content:space-between;padding-top:clamp(28px,calc(var(--sh) * .06),72px)!important;padding-bottom:clamp(28px,calc(var(--sh) * .06),72px)!important}
+[data-aa="w"] .bx-svc{padding-top:0!important;padding-bottom:0!important;display:flex;flex-direction:column}
+[data-aa="w"] .bx-svc .bx-cols{flex:1 1 auto;min-height:var(--sh);border-top:0!important;border-bottom:0!important}
+[data-aa="w"] .bx-svc .bx-col{justify-content:space-between;padding-top:calc(72px + clamp(20px,calc(var(--sh) * .04),48px))!important;padding-bottom:clamp(28px,calc(var(--sh) * .06),72px)!important}
 [data-aa="w"] .bx-svc .bx-ct{font-size:min(3.25vw,calc(var(--sh) * .075),60px);margin-bottom:clamp(16px,calc(var(--sh) * .03),32px)}
 [data-aa="w"] .bx-svc .bx-cp{font-size:min(1.75vw,calc(var(--sh) * .034),28px);line-height:1.2}
 [data-aa="w"] .bx-svc .bx-inc{margin-top:auto!important;padding-bottom:0!important}
@@ -922,19 +923,28 @@ html{scroll-behavior:auto}
 .aa-tt.on{opacity:1}
 .aa-tt canvas{display:block;width:100%;height:100%}
 [data-aa="w"] h1.ag-t.tt-on,[data-aa="w"] h1.ag-t.tt-on *{-webkit-text-fill-color:transparent}
+[data-aa="w"] .n3-i b.n3-land{animation:n3Land .45s cubic-bezier(.2,1.6,.3,1)}
+@keyframes n3Land{0%{scale:1.08}100%{scale:1}}
 /* aa-rev23: loading screen. A white band opens on black and the line lands one word at a time */
 .aa-ld{position:fixed;inset:0;z-index:99999;background:#0b0b0c;display:flex;align-items:center;transition:opacity .45s ease}
 .aa-ld.end{opacity:0;pointer-events:none}
 .aa-ld-b{position:relative;width:100%;height:0;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:height .85s cubic-bezier(.65,0,.2,1)}
-.aa-ld-w{position:relative;display:inline-flex;align-items:flex-start;font:600 min(15vw,30vh)/1 "Inter Tight",system-ui,sans-serif;letter-spacing:-.055em;color:#1d1d1f;white-space:nowrap}
+.aa-ld-w{position:relative;display:inline-flex;align-items:flex-start;font:600 min(15vw,30vh)/1 "Bricolage Grotesque","Inter Tight",system-ui,sans-serif;letter-spacing:-.055em;color:#1d1d1f;white-space:nowrap}
 .aa-ld-w.acc{color:#890149}
 .aa-ld-w .t{display:inline-flex;overflow:hidden;padding:.06em .04em .16em}
 .aa-ld-w .t i{display:inline-block;font-style:normal;transform:translateY(125%) rotate(8deg);transition:transform .6s cubic-bezier(.19,1,.22,1);transition-delay:calc(var(--i) * 34ms)}
-.aa-ld-w.in .t i{transform:none}
+.aa-ld-w.in .t i{transform:translate(var(--x),var(--y)) rotate(var(--r));animation:aaShk .11s steps(2) infinite}
+.aa-ld-w.in.fix .t i{transform:none;animation:none;transition:transform .2s cubic-bezier(.2,1.7,.3,1);transition-delay:calc(var(--i) * 12ms)}
+.aa-ld-w.calm.in .t i{transform:none;animation:none}
+@keyframes aaShk{0%{translate:-2px 1px;rotate:-1.2deg}100%{translate:2px -1px;rotate:1.2deg}}
 .aa-ld-w.out .t i{transform:translateY(-125%) rotate(-6deg);transition:transform .38s cubic-bezier(.6,0,.8,.2);transition-delay:calc(var(--i) * 22ms)}
-.aa-ld-w small{font:500 11px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:.02em;color:#6e6e73;opacity:0;transition:opacity .3s ease .25s}
+.aa-ld-w small{font:500 11px/1 "Geist","Inter Tight",system-ui,sans-serif;letter-spacing:.02em;color:#6e6e73;opacity:0;transition:opacity .3s ease .25s}
 .aa-ld-w small.n{align-self:flex-end;margin:0 14px .5em 0}.aa-ld-w small.y{margin:.6em 0 0 12px}
 .aa-ld-w.in small{opacity:1}.aa-ld-w.out small{opacity:0;transition-delay:0s}
+</style>
+<style>
+/* aa-rev26: main font Bricolage Grotesque (titles), sub font Geist (everything else via --gt) */
+[data-aa="w"] .ag-t,[data-aa="w"] .bx-ct,[data-aa="w"] .bx-rt,[data-aa="w"] .bx-qt .quote,[data-aa="w"] .faq .h2,[data-aa="w"] .sec-cta .cta-big,[data-aa="w"] .fe-slg,[data-aa="w"] .wwa-p,[data-aa="w"] .bx-big{font-family:var(--dt)!important;font-optical-sizing:auto}
 </style>
 </helmet>
 <div data-aa="w" id="w-top" class="a" style="width: 100%; overflow: clip">
@@ -1005,10 +1015,10 @@ html{scroll-behavior:auto}
 
 
 <div class="cm" data-cm="pill">
-<section class="bx-sec bx-c bx-nums bx-who">
-<div class="wwa">
-<p class="bx-lab" data-rv="up"><span>Who we are</span></p>
-<p class="wwa-p" data-rv="zc" style="--d: 100">Angry Apples is a marketing and PR agency in New York. Since 2010 we have put brand, web, search, paid media and press under one team, so every campaign, page and pitch pulls in the same direction: results you can count.</p>
+<section class="bx-sec bx-c bx-nums bx-who" style="text-align: center">
+<div class="wwa" style="text-align: center">
+
+<p class="wwa-p" data-rv="zc" style="--d: 100; font-size: 64px; width: 1330px; line-height: 1.15; height: 398px; text-align: center">Angry Apples is a marketing and PR agency in New York. Since 2010 we have put brand, web, search, paid media and press under one team, so every campaign, page and pitch pulls in the same direction: results you can count.</p>
 </div>
 </section>
 </div>
@@ -1016,14 +1026,14 @@ html{scroll-behavior:auto}
 <div class="cm" data-cm="circle">
 <section class="n3" data-n3="" aria-label="Angry Apples in numbers">
 <div class="n3-st">
-<div class="n3-i"><b data-n3c="11">11</b><p class="wwa-p n3-p">Services, from brand and web to search, paid, email, influencer and PR</p></div>
-<div class="n3-i"><b data-n3c="71">71</b><p class="wwa-p n3-p">Clients, including Verizon, ADP and Bloomberg</p></div>
-<div class="n3-i"><b data-n3c="5">05</b><p class="wwa-p n3-p">Awards, including an Edison Award gold</p></div>
+<div class="n3-i"><b data-n3c="11" style="font-size: 160px; font-weight: 600; color: #ffffff">11</b><p class="wwa-p n3-p" style="width: 300px; font-size: 40px; color: #91c1c3">Services, from brand and web to search, paid, email, influencer and PR</p></div>
+<div class="n3-i"><b data-n3c="71" style="font-size: 160px; font-weight: 600; color: #ffffff">71</b><p class="wwa-p n3-p" style="width: 300px; font-size: 40px; color: #91c1c3">Clients, including Verizon, ADP and Bloomberg</p></div>
+<div class="n3-i"><b data-n3c="5" style="font-size: 160px; font-weight: 600; color: #ffffff">05</b><p class="wwa-p n3-p" style="width: 300px; font-size: 40px; color: #91c1c3">Awards, including an Edison Award gold</p></div>
 </div>
 </section>
 </div>
 
-<section data-spy="services" class="bx-sec bx-svc bx-sep">
+<section data-spy="services" class="bx-sec bx-svc bx-sep" style="margin-top: 0px; padding-top: 0px; position: relative; justify-content: center">
 <span id="w-services" style="position: absolute; top: -72px"></span>
 <div class="bx-cols"><article class="bx-col bx-ln" data-rv="up" style="--d: 0">
 <h3 class="bx-ct" data-rv="zc">Brand &amp; Design</h3>
@@ -1122,7 +1132,7 @@ html{scroll-behavior:auto}
 </div>
 
 </div>
-<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"></helmet></x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&amp;display=swap"></helmet></x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7812}}'>
 class Component extends DCLogic {
 componentDidMount() {
@@ -1383,8 +1393,9 @@ p = pin ? (ih * .7 - r.top) / (ih * .7 + (r.height - sec.offsetHeight) * .5) : (
 p = Math.min(1, Math.max(0, p)); w.cmP = p;
 e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
 if (p >= 1) { sec.style.clipPath = ''; continue; }
-if (w.getAttribute('data-cm') === 'pill') sec.style.clipPath = 'inset(' + ((1 - e) * 22).toFixed(2) + '% ' + ((1 - e) * 44).toFixed(2) + '% round ' + Math.round((1 - e) * 600) + 'px)';
-else sec.style.clipPath = 'circle(' + (e * Math.sqrt(iw * iw + ih * ih) / 2 + 2).toFixed(1) + 'px at 50% ' + (pin ? '50%' : '45%') + ')';
+var A = [48.78, 62.89, 56.13, 75.64, 59.96, 82.26, 94.98, 82.26, 75.84, 49.11, 71.15, 40.98, 47.49, 0, 28.28, 33.27, 32.73, 40.98, 37.43, 49.11, 19.13, 49.11, 0, 82.26, 37.6, 82.26, 41.42, 75.64], sh = sec.offsetHeight, s0 = .26 * Math.min(ih, sh) / 82.26, s1 = Math.sqrt(iw * iw + sh * sh) / 2 / 15.2, sc = s0 * Math.pow(s1 / s0, e), ox = 47.5 + (54 - 47.5) * e, oy = 45 + (44 - 45) * e, cx = iw / 2, cy = sh * (pin ? .5 : .45), pts = [], q;
+for (q = 0; q < A.length; q += 2) pts.push((cx + (A[q] - ox) * sc).toFixed(1) + 'px ' + (cy + (A[q + 1] - oy) * sc).toFixed(1) + 'px');
+sec.style.clipPath = 'polygon(' + pts.join(',') + ')';
 }
 }
 n3Tick(root, ih) {
@@ -1401,7 +1412,7 @@ e.n3on = 1; e.n3id = (e.n3id || 0) + 1;
 (function (el, id, wait) {
 var b = el.querySelector('b'), to = +b.getAttribute('data-n3c'), t0 = 0, dur = 1000;
 function fmt(n) { n = String(n); return n.length < 2 ? '0' + n : n; }
-function f(now) { if (el.n3id !== id) return; if (!t0) t0 = now; var t = Math.min(1, (now - t0) / dur), q = 1 - Math.pow(1 - t, 3); b.textContent = fmt(Math.round(to * q)); if (t < 1) requestAnimationFrame(f); }
+function f(now) { if (el.n3id !== id) return; if (!t0) t0 = now; var t = Math.min(1, (now - t0) / dur), st = Math.floor((now - t0) / 55); if (t < .68) { if (st !== b.n3st) { b.n3st = st; b.textContent = fmt(Math.floor(Math.random() * 100)); b.style.translate = (Math.random() * 12 - 6).toFixed(1) + 'px ' + (Math.random() * 12 - 6).toFixed(1) + 'px'; b.style.rotate = (Math.random() * 5 - 2.5).toFixed(1) + 'deg'; } requestAnimationFrame(f); return; } b.textContent = fmt(to); b.style.translate = ''; b.style.rotate = ''; b.classList.add('n3-land'); setTimeout(function () { b.classList.remove('n3-land'); }, 500); }
 b.textContent = '00';
 setTimeout(function () { if (el.n3id !== id) return; el.classList.add('on'); requestAnimationFrame(f); }, wait);
 })(e, e.n3id, window.innerWidth > 960 ? k * 650 : 0);
@@ -1434,7 +1445,7 @@ im.width = Math.max(1, Math.ceil(w * dpr)); im.height = Math.max(1, Math.ceil(h 
 if (!c) return { image: im, left: left, top: top };
 c.setTransform(dpr, 0, 0, dpr, -left * dpr, -top * dpr); setFont(c, m);
 if (stroke) { c.lineJoin = 'round'; c.lineWidth = S.stroke * 2; c.strokeStyle = g.ink; if (!S.solid) c.setLineDash(S.dash); c.strokeText(g.char, g.x, g.base); c.setLineDash([]); c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.fillText(g.char, g.x, g.base); }
-else { c.fillStyle = g.ink; c.fillText(g.char, g.x, g.base); }
+else { c.fillStyle = stroke === 0 ? g.hotInk : g.ink; c.fillText(g.char, g.x, g.base); }
 return { image: im, left: left, top: top };
 }
 function layout(m) {
@@ -1453,8 +1464,8 @@ prefix += ch; var own = probe.measureText(ch), gx = line.x + probe.measureText(p
 if (!ch.trim()) return;
 var g = { char: ch, x: gx, base: base, id: li * 1000 + i, ink: line.acc >= 0 && i >= line.acc ? m.ink2 : m.ink, box: { x1: gx - own.actualBoundingBoxLeft, y1: base - own.actualBoundingBoxAscent, x2: gx + own.actualBoundingBoxRight, y2: base + own.actualBoundingBoxDescent } };
 var kept = prev[glyphs.length], same = kept && kept.id === g.id && kept.char === ch;
-g.offset = same ? kept.offset : { x: 0, y: 0 }; g.velocity = same ? kept.velocity : { x: 0, y: 0 }; g.outline = same ? kept.outline : 0;
-g.fill = sprite(m, g, false); g.dashes = sprite(m, g, true); glyphs.push(g);
+g.offset = same ? kept.offset : { x: 0, y: 0 }; g.velocity = same ? kept.velocity : { x: 0, y: 0 }; g.outline = same ? kept.outline : 0; g.shake = same ? kept.shake : 0;
+g.acc = line.acc >= 0 && i >= line.acc; g.hotInk = '#890149'; g.heat = 0; g.fill = sprite(m, g, false); g.hot = sprite(m, g, 0); g.dashes = sprite(m, g, true); glyphs.push(g);
 L = Math.min(L, g.box.x1); R = Math.max(R, g.box.x2); T = Math.min(T, g.box.y1); B = Math.max(B, g.box.y2);
 });
 });
@@ -1522,17 +1533,17 @@ if (frame.index < 0 || frame.alpha < .02) { frame.x1 = bx1; frame.y1 = by1; fram
 frame.x1 = approach(frame.x1, bx1, dt, gl); frame.y1 = approach(frame.y1, by1, dt, gl); frame.x2 = approach(frame.x2, bx2, dt, gl); frame.y2 = approach(frame.y2, by2, dt, gl); frame.index = focus;
 }
 frame.alpha = approach(frame.alpha, focus >= 0 ? 1 : 0, dt, .1);
-glyphs.forEach(function (g, i) { g.outline = approach(g.outline, i === focus && i !== dragging ? 1 : 0, dt, .09); });
+var angry = sweeping, sg = word.size * .85;
+glyphs.forEach(function (g, i) { var cx = (g.box.x1 + g.box.x2) / 2, dx = (cx - lens.x) / sg, same = Math.abs(g.base - word.size * .34 - lens.y) < word.size * .6, tg = angry && same ? Math.exp(-dx * dx) : 0; g.shake = approach(g.shake, tg, dt, tg > g.shake ? .16 : .42); g.outline = approach(g.outline, pointer.inside && i === focus && i !== dragging ? 1 : 0, dt, .12); var e = g.shake * g.shake * (3 - 2 * g.shake); g.jx = 0; g.jy = -word.size * .07 * e; g.heat = g.acc ? 0 : Math.max(g.outline, e * .92); });
 var hov = focus >= 0 && pointer.inside, nc = dragging >= 0 ? 'grabbing' : hov ? 'grab' : '';
 if (nc !== cursor) { cursor = nc; box.style.cursor = nc; }
 ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, canvas.width, canvas.height);
 glyphs.forEach(function (g) { var mv = Math.hypot(g.offset.x, g.offset.y); if (mv > 1) { ctx.globalAlpha = Math.min(1, mv / 24) * .55; blit(g.dashes, 0, 0); ctx.globalAlpha = 1; } });
 glyphs.forEach(function (g) {
-if (g.outline < .999) { ctx.globalAlpha = 1 - g.outline; blit(g.fill, g.offset.x, g.offset.y); }
-if (g.outline > .001) { ctx.globalAlpha = g.outline; blit(g.dashes, g.offset.x, g.offset.y); }
+blit(g.fill, g.offset.x + g.jx, g.offset.y + g.jy);
+if (g.heat > .004) { ctx.globalAlpha = g.heat; blit(g.hot, g.offset.x + g.jx, g.offset.y + g.jy); }
 ctx.globalAlpha = 1;
 });
-drawFrame();
 if (visible && alive) raf = requestAnimationFrame(tick);
 }
 function wake() { if (raf || !visible || !alive) return; last = performance.now(); lastM = -1e9; raf = requestAnimationFrame(tick); }
@@ -1563,12 +1574,13 @@ d.className = 'aa-ld'; d.setAttribute('aria-hidden', 'true'); b.className = 'aa-
 function show() {
 if (n >= W.length) { b.style.height = '100vh'; setTimeout(function () { d.classList.add('end'); }, 760); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 1300); return; }
 var w = document.createElement('div'), t = W[n], h = '', i;
-for (i = 0; i < t.length; i++) h += '<i style="--i:' + i + '">' + (t[i] === ' ' ? '&nbsp;' : t[i]) + '</i>';
-w.className = 'aa-ld-w' + (n === W.length - 1 ? ' acc' : '');
+for (i = 0; i < t.length; i++) h += '<i style="--i:' + i + ';--x:' + Math.round(Math.random() * 16 - 8) + 'px;--y:' + Math.round(Math.random() * 36 - 18) + '%;--r:' + Math.round(Math.random() * 28 - 14) + 'deg">' + (t[i] === ' ' ? '&nbsp;' : t[i]) + '</i>';
+w.className = 'aa-ld-w' + (n === W.length - 1 ? ' acc calm' : '');
 w.innerHTML = '<small class="n">00' + (n + 1) + '</small><span class="t">' + h + '</span><small class="y">\u00a9' + yr + '</small>';
 b.innerHTML = ''; b.appendChild(w); b.style.height = H[n]; void w.offsetWidth; w.classList.add('in');
-setTimeout(function () { w.classList.remove('in'); w.classList.add('out'); }, 900);
-setTimeout(function () { n++; show(); }, 1320);
+setTimeout(function () { w.classList.add('fix'); }, 640);
+setTimeout(function () { w.classList.remove('in'); w.classList.remove('fix'); w.classList.add('out'); }, 1180);
+setTimeout(function () { n++; show(); }, 1600);
 }
 requestAnimationFrame(function () { requestAnimationFrame(show); });
 }
