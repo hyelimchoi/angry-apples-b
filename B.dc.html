@@ -986,6 +986,10 @@ html{scroll-behavior:auto}
 [data-aa="w"] .bx-svc .bx-inc .picks li{border:1px solid var(--hair)!important}
 [data-aa="w"] .bx-svc .bx-inc .pick{min-height:40px!important;padding:0 12px!important;font-size:13px!important;width:auto!important}
 [data-aa="w"] .bx-svc .bx-inc .pick svg{display:none}
+[data-aa="w"] [data-spy=work] .bx-head,[data-aa="w"] [data-spy=about] .bx-head{justify-content:flex-start!important;align-items:flex-start!important}
+[data-aa="w"] [data-spy=work] .bx-list .bx-row,[data-aa="w"] [data-spy=about] .bx-list .bx-row{align-items:flex-start!important;text-align:left!important;padding-left:var(--px)!important;padding-right:var(--px)!important}
+[data-aa="w"] [data-spy=work] .bx-list .bx-rm,[data-aa="w"] [data-spy=about] .bx-list .bx-rm{align-items:flex-start!important;text-align:left!important}
+[data-aa="w"] [data-spy=work] .bx-foot,[data-aa="w"] [data-spy=about] .bx-foot{justify-content:flex-start!important}
 }
 </style>
 </helmet>
@@ -1387,6 +1391,7 @@ return { el: el, bl: f.firstChild, cm: f.lastChild, done: 0 };
 root.classList.add('goo-on');
 }
 zin(e) {
+if (window.innerWidth <= 960) return;
 var self = this, L = e.matches('.bx-lab,.eyebrow,.bx-more,.bx-foot') ? [e] : [].slice.call(e.querySelectorAll('.bx-rm,.bx-inc .bx-mut,.fe-lab'));
 L.forEach(function (x) { self.scramble(x, 700); });
 [].slice.call(e.querySelectorAll('[data-shuf],.bx-cp')).forEach(function (x) { setTimeout(function () { self.zshuf(x); }, 150); });
