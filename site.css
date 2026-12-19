@@ -925,6 +925,12 @@ html{scroll-behavior:auto}
 /* aa-rev26: main font Bricolage Grotesque (titles), sub font Geist (everything else via --gt) */
 [data-aa="w"] .ag-t,[data-aa="w"] .bx-ct,[data-aa="w"] .bx-rt,[data-aa="w"] .bx-qt .quote,[data-aa="w"] .faq .h2,[data-aa="w"] .sec-cta .cta-big,[data-aa="w"] .fe-slg,[data-aa="w"] .wwa-p,[data-aa="w"] .bx-big{font-family:var(--dt)!important;font-optical-sizing:auto}
 
+
+/* aa-rev27: slow heat wave over the closing titles (same idea as the hero) */
+@keyframes aaHeat{0%,26%,100%{translate:0 0}13%{color:var(--hc,#890149);translate:0 -.055em}}
+.armed .hz .c{display:inline-block}
+.armed .hz.in .c{animation:zfB .32s cubic-bezier(.25,1,.5,1) both,aaHeat 6.5s ease-in-out infinite;animation-delay:calc(var(--i,0) * 28ms + .125s + var(--d,0) * 1ms),calc(var(--k,0) * 95ms + 1.6s)}
+
 /* sub-pages */
 [data-aa="w"].pg{min-height:100vh;display:flex;flex-direction:column}
 [data-aa="w"] .pg-main{flex:1}

@@ -946,6 +946,12 @@ html{scroll-behavior:auto}
 /* aa-rev26: main font Bricolage Grotesque (titles), sub font Geist (everything else via --gt) */
 [data-aa="w"] .ag-t,[data-aa="w"] .bx-ct,[data-aa="w"] .bx-rt,[data-aa="w"] .bx-qt .quote,[data-aa="w"] .faq .h2,[data-aa="w"] .sec-cta .cta-big,[data-aa="w"] .fe-slg,[data-aa="w"] .wwa-p,[data-aa="w"] .bx-big{font-family:var(--dt)!important;font-optical-sizing:auto}
 </style>
+<style>
+/* aa-rev27: slow heat wave over the closing titles (same idea as the hero) */
+@keyframes aaHeat{0%,26%,100%{translate:0 0}13%{color:var(--hc,#890149);translate:0 -.055em}}
+.armed .hz .c{display:inline-block}
+.armed .hz.in .c{animation:zfB .32s cubic-bezier(.25,1,.5,1) both,aaHeat 6.5s ease-in-out infinite;animation-delay:calc(var(--i,0) * 28ms + .125s + var(--d,0) * 1ms),calc(var(--k,0) * 95ms + 1.6s)}
+</style>
 </helmet>
 <div data-aa="w" id="w-top" class="a" style="width: 100%; overflow: clip">
 
@@ -1315,6 +1321,10 @@ wd.style.setProperty('--w', (wi * slow).toFixed(2));
 [].slice.call(wd.querySelectorAll('.c')).forEach(function (c, ci) { c.style.setProperty('--i', (wi * slow * 1.2 + ci).toFixed(2)); });
 });
 });
+[].slice.call(root.querySelectorAll('.fe-slg,.faq .h2,.cta-big')).forEach(function (el) {
+var k = 0; el.classList.add('hz');
+[].slice.call(el.querySelectorAll('.wd')).forEach(function (wd) { var m = (getComputedStyle(wd.parentNode).color.match(/\d+/g) || []).map(Number), hot = m[0] > 90 && m[0] > m[2] + 30 ? '#370f61' : '#890149'; [].slice.call(wd.querySelectorAll('.c')).forEach(function (c) { c.style.setProperty('--k', k++); c.style.setProperty('--hc', hot); }); k++; });
+});
 this.onHov = function (e) {
 var sw = e.target && e.target.closest ? e.target.closest('.bx-row .bx-rt,.bx-more,.nav a,.fe-nav a,.picks li,.ag-chip,.tl') : null;
 if (sw && root.contains(sw)) self.scramble(sw, 420);
@@ -1599,7 +1609,7 @@ for (i = 0; i < this.counts.length; i++) { e = this.counts[i]; r = e.getBounding
 this.cmTick(root, ih);
 this.n3Tick(root, ih);
 if (!this.live() || this.rm) return;
-for (i = 0; i < this.rv.length; i++) { e = this.rv[i]; r = e.getBoundingClientRect(); if (e.classList.contains('in')) { if (r.bottom < -120 || r.top > ih + 120) e.classList.remove('in'); continue; } if (r.top < ih * 0.9 && r.bottom > 0) { e.classList.add('in'); this.zin(e); } }
+for (i = 0; i < this.rv.length; i++) { e = this.rv[i]; r = e.getBoundingClientRect(); if (e.classList.contains('in')) { if (r.bottom < -120 || r.top > ih + 120) e.classList.remove('in'); continue; } if (r.top < ih * 0.9 && r.bottom > 0) { if (e.cmW === undefined) e.cmW = e.closest('.cm') || 0; if (e.cmW && e.cmW.cmP < .62) continue; e.classList.add('in'); this.zin(e); } }
 for (i = 0; i < this.par.length; i++) { e = this.par[i]; r = e.getBoundingClientRect(); if (r.bottom < -50 || r.top > ih + 50) continue; p = (ih - r.top) / (ih + r.height); p = p < 0 ? 0 : p > 1 ? 1 : p; e.style.setProperty('--p', p.toFixed(3)); }
 if (this.heroEl) { r = this.heroEl.getBoundingClientRect(); p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height))); this.heroEl.style.setProperty('--hp', p.toFixed(3)); }
 for (i = 0; i < this.reads.length; i++) {
