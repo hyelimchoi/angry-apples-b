@@ -927,7 +927,7 @@ html{scroll-behavior:auto}
 [data-aa="w"] .fe-slg{font-weight:700!important;letter-spacing:-.05em!important;font-size:clamp(46px,9vw,160px)!important}
 [data-aa="w"] .bx-cp,[data-aa="w"] .bx-lab,[data-aa="w"] .bx-more,[data-aa="w"] .bx-rm,[data-aa="w"] .ag-sub,[data-aa="w"] .cv-say{letter-spacing:-.015em!important}
 [data-aa="w"] a.pick{text-decoration:none;color:inherit}
-[data-aa="w"] .n3-i b{font-variant-numeric:normal!important}
+[data-aa="w"] .n3-i b{font-variant-numeric:normal!important;letter-spacing:-.02em!important}
 .aa-ld-w{font-size:min(12vw,27vh);font-weight:700}
 @media (min-width:961px){
 [data-aa="w"] .bx-who .wwa-p{font-size:clamp(30px,3.7vw,58px)!important;width:auto!important;max-width:23em!important;height:auto!important;margin:0 auto}
