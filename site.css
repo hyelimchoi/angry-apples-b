@@ -148,7 +148,7 @@ details[open] summary:hover .pm{transform:rotate(135deg)}
 .armed [data-rv=lines]:not(.in) .li{transform:translateY(105%) skewY(4deg)}
 .armed [data-rv=lines].in .li{transition:transform 1.2s var(--e)}
 .armed [data-rv=lines].in .ln+.ln .li{transition-delay:.1s}
-.armed [data-rv=up]:not(.in){opacity:0;transform:translateY(20px)}
+.armed [data-rv=up]:not(.in){opacity:0;transform:translateY(44px)}
 .armed [data-rv=up].in{transition:transform .55s var(--e),opacity .3s ease;transition-delay:calc(var(--d, 0) * .3ms)}
 .armed [data-rv=rows]:not(.in)>*{opacity:0;transform:translateY(32px)}
 .armed [data-rv=rows].in>*{transition:transform .55s var(--e),opacity .3s ease;transition-delay:calc(var(--i, 0) * 30ms)}
@@ -797,15 +797,28 @@ html{scroll-behavior:auto}
 [data-aa="w"] .cp-send{background:#370f61!important;color:#fff!important}
 [data-aa="w"] .cp-send:hover{background:#91c1c3!important;color:#232246!important}
 .armed .bx-row[data-rv=up].in,.armed .bx-col[data-rv=up].in{transition:transform .55s var(--e),opacity .3s ease,background-color .35s;transition-delay:calc(var(--d,0) * .3ms),calc(var(--d,0) * .3ms),0s}
-/* aa-rev18: A's text motion in B. Letters flicker in (mint flash), labels scramble, small texts shuffle */
-@keyframes zfB{0%{opacity:1;color:rgba(145,193,195,0)}4%{color:rgba(145,193,195,1)}5%{color:rgba(145,193,195,0)}8%{opacity:.2}9%{color:rgba(145,193,195,.8)}11%{opacity:.9}13%{color:rgba(145,193,195,.3)}14%{color:rgba(145,193,195,1)}17%{opacity:.4}18%{opacity:1}22%{color:rgba(145,193,195,.6)}24%{color:rgba(145,193,195,.2)}26%{color:rgba(145,193,195,.9)}30%{opacity:.6}32%{opacity:1}38%{color:rgba(145,193,195,1)}55%{color:rgba(145,193,195,.5);opacity:.7}70%{color:inherit;opacity:.7}100%{opacity:1;color:inherit}}
-@keyframes zb{0%{opacity:1}10%{opacity:.25}20%{opacity:.85}30%{opacity:.15}40%{opacity:.9}50%{opacity:.3}60%{opacity:.8}70%{opacity:.2}80%{opacity:1}100%{opacity:1}}
-.armed [data-rv=chars] .c,.armed [data-rv=lines] .c,.armed [data-rv=zc] .c{opacity:1;filter:none!important;transform:none!important;transition:none!important}
+/* aa-rev18, redone in aa-rev33: title letters flip up one after another and run through the brand colours before they settle */
+[data-aa="w"]{--k1:#91c1c3;--k2:#890149}
+[data-aa="w"] .bx-qt .quote{--k1:#ffffff;--k2:#890149}
+[data-aa="w"] .bx-who .wwa-p{--k1:#91c1c3;--k2:#d9ecec}
+[data-aa="w"] .faq .h2,[data-aa="w"] .sec-cta .cta-big,[data-aa="w"] .fe-slg,[data-aa="w"] .bx-ct,[data-aa="w"] .pg-h2{--k2:#370f61}
+[data-aa="w"] .bx-ct,[data-aa="w"] .pg-h2{--k2:#890149}
+[data-aa="w"] .bx-rt,[data-aa="w"] .pg-row .t{--k1:#370f61;--k2:#890149}
+@keyframes aaPop{0%{opacity:0;color:var(--k1);transform:perspective(500px) translateY(90%) rotateX(-85deg) scale(.7)}30%{opacity:1;color:var(--k1)}55%{color:var(--k2);transform:perspective(500px) translateY(-9%) rotateX(12deg) scale(1.03)}75%{color:var(--k2)}100%{opacity:1;transform:none}}
+.armed [data-rv=chars] .c,.armed [data-rv=lines] .c,.armed [data-rv=zc] .c,.armed .fx .c{display:inline-block;filter:none!important;transition:none!important;transform-origin:50% 100%}
 .armed [data-rv=lines] .li{transform:none!important;transition:none!important}
 .armed [data-rv=zc]:not(.in),.armed [data-rv=zc].in{opacity:1!important;transform:none!important}
-.armed [data-rv=chars]:not(.in) .c,.armed [data-rv=lines]:not(.in) .c,.armed [data-rv=zc]:not(.in) .c{color:transparent}
-.armed [data-rv=chars].in .c,.armed [data-rv=lines].in .c,.armed [data-rv=zc].in .c{animation:zfB .26s cubic-bezier(.25,1,.5,1) both;animation-delay:calc(var(--i,0) * 10ms)}
-.armed [data-rv=chars].in .wd,.armed [data-rv=lines].in .wd,.armed [data-rv=zc].in .wd{animation:zb .22s cubic-bezier(.25,1,.5,1) both;animation-delay:calc(var(--w,0) * 14ms)}
+.armed [data-rv=chars]:not(.in) .c,.armed [data-rv=lines]:not(.in) .c,.armed [data-rv=zc]:not(.in) .c,.armed [data-rv]:not(.in) .fx .c{opacity:0}
+.armed [data-rv=chars].in .c,.armed [data-rv=lines].in .c,.armed [data-rv=zc].in .c,.armed [data-rv].in .fx .c{animation:aaPop .72s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--i,0) * 16ms)}
+/* rows: a mint band sweeps across, text slides in from both sides */
+[data-aa="w"] .bx-row,[data-aa="w"] .pg-row{position:relative;isolation:isolate;overflow:hidden}
+.armed .bx-row::before,.armed .pg-row::before{content:"";position:absolute;inset:0;z-index:-1;background:#91c1c3;transform:translateX(-101%);pointer-events:none}
+.armed .bx-row.in::before,.armed .pg-row.in::before{animation:aaBand .8s cubic-bezier(.7,0,.2,1) calc(var(--d,0) * .5ms) both}
+@keyframes aaBand{0%{transform:translateX(-101%)}45%,55%{transform:none}100%{transform:translateX(101%)}}
+.armed .bx-row.in .bx-rm,.armed .pg-row.in .m{animation:aaSide .6s cubic-bezier(.19,1,.22,1) .12s both}
+@keyframes aaSide{0%{opacity:0;transform:translateX(70px)}100%{opacity:1;transform:none}}
+.armed .faq [data-rv=rows]:not(.in)>*{opacity:0;transform:translateX(90px)}
+.armed .faq [data-rv=rows].in>*{transition:transform .7s cubic-bezier(.19,1,.22,1),opacity .3s ease;transition-delay:calc(var(--i,0) * 60ms)}
 /* aa-rev19: clients screen = big quote on top, label + two logo rows at the bottom */
 [data-aa="w"] .bx-cli .bx-qt{margin-top:0!important}
 [data-aa="w"] .bx-cli .bx-qt .quote{max-width:17em;font-size:clamp(34px,7.6vw,64px)!important;line-height:1.02}
@@ -891,7 +904,7 @@ html{scroll-behavior:auto}
 /* aa-rev24: colour screens open through a mask while scrolling (circle, or a pill from the centre) */
 [data-aa="w"] .cm.cm-pin{height:calc(var(--sh) * 2.3)}
 [data-aa="w"] .cm.cm-pin>section{position:sticky;top:0}
-[data-aa="w"] .cm>section{will-change:clip-path}
+[data-aa="w"] .cm[data-cm]:not([data-cm=panel])>section{will-change:clip-path}
 /* aa-rev25: TechText on the hero title (canvas port of the React Bits component, kept light) */
 .aa-tt{position:absolute;z-index:1;touch-action:pan-y;-webkit-user-select:none;user-select:none;opacity:0;transition:opacity .5s ease}
 .aa-tt.on{opacity:1}
@@ -943,7 +956,12 @@ html{scroll-behavior:auto}
 [data-aa="w"] .n3-i .od{display:inline-block;height:1em;line-height:1;overflow:hidden}
 [data-aa="w"] .n3-i .od i{display:block;font-style:normal}
 [data-aa="w"] .n3.n3-live .n3-i .od i{transform:translateY(102%)}
-[data-aa="w"] .n3.n3-live .n3-i.on .od i{transform:none;transition:transform .7s cubic-bezier(.22,1,.36,1) calc(var(--j) * 80ms)}
+[data-aa="w"] .n3.n3-live .n3-i.on .od i{transform:none;animation:aaNum .8s cubic-bezier(.3,.7,.3,1) calc(var(--j) * 90ms) both}
+@keyframes aaNum{0%{transform:translateY(105%) rotate(14deg);color:#91c1c3}55%{transform:translateY(-7%) rotate(-2deg);color:#91c1c3}100%{transform:none;color:#fff}}
+@media (min-width:961px){
+[data-aa="w"] .cm.cm-pin[data-cm=pill]{height:calc(var(--sh) * 3)}
+[data-aa="w"] .cm.cm-pin+.cm.cm-pin[data-cm=panel]{height:calc(var(--sh) * 1.8);margin-top:calc(var(--sh) * -1);position:relative;z-index:2}
+}
 [data-aa="w"] .n3.n3-live .n3-i.on b{transition:opacity .15s ease}
 [data-aa="w"] .n3.n3-live .n3-i b{transform:none}
 [data-aa="w"] .n3.n3-live .n3-i .n3-p{transform:translateY(12px);filter:none}
@@ -953,7 +971,7 @@ html{scroll-behavior:auto}
 /* aa-rev27: slow heat wave over the closing titles (same idea as the hero) */
 @keyframes aaHeat{0%,26%,100%{translate:0 0}13%{color:var(--hc,#890149);translate:0 -.055em}}
 .armed .hz .c{display:inline-block}
-.armed .hz.in .c{animation:zfB .26s cubic-bezier(.25,1,.5,1) both,aaHeat 6.5s ease-in-out infinite;animation-delay:calc(var(--i,0) * 10ms),calc(var(--k,0) * 95ms + 1.6s)}
+.armed .hz.in .c{animation:aaPop .72s cubic-bezier(.3,.7,.3,1) both,aaHeat 6.5s ease-in-out infinite;animation-delay:calc(var(--i,0) * 16ms),calc(var(--k,0) * 95ms + 1.6s)}
 
 
 /* aa-rev29: rising column bars over the services screen */
