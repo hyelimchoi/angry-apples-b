@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Angry Apples | Marketing and PR agency in New York</title>
+<meta name="description" content="Angry Apples is a marketing and PR agency in New York. Brand, web, search, paid media and press under one team since 2010.">
 <link rel="preload" href="./vendor/montserrat/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./vendor/montserrat/montserrat.css">
 <script src="./vendor/open-from-disk.js" data-key="128b1981-b4d1-4873-9058-6b02a2fce1ff" data-page="B.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
@@ -13,6 +14,10 @@
 <script src="./home.js" defer></script>
 <script src="./forms-config.js"></script>
 <script src="./forms.js" defer></script>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<script>try{if(sessionStorage.getItem('aaPt')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pt-in')}catch(e){}</script>
+<link rel="stylesheet" href="./motion.css">
+<script src="./motion.js" defer></script>
 </head>
 <body>
 <x-dc>
@@ -936,9 +941,9 @@ html{scroll-behavior:auto}
 .aa-ld-w{position:relative;display:inline-flex;flex-direction:column;align-items:stretch;font:600 min(15vw,30vh)/1 "Montserrat",system-ui,sans-serif;letter-spacing:-.055em;color:#fff;white-space:nowrap}
 .aa-ld-w.acc{color:#91c1c3}
 .aa-ld-w .t{display:inline-flex;overflow:hidden;padding:.06em .04em .16em}
-.aa-ld-w .t i{display:inline-block;font-style:normal;transform:translateY(125%);transition:transform .95s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i) * 22ms)}
+.aa-ld-w .t i{display:inline-block;font-style:normal;transform:translateY(125%);transition:transform .6s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i) * 14ms)}
 .aa-ld-w.in .t i{transform:none}
-.aa-ld-w.out .t i{transform:translateY(-125%);transition:transform .5s cubic-bezier(.65,0,.35,1);transition-delay:calc(var(--i) * 12ms)}
+.aa-ld-w.out .t i{transform:translateY(-125%);transition:transform .32s cubic-bezier(.65,0,.35,1);transition-delay:calc(var(--i) * 6ms)}
 .aa-ld-w .m{display:flex;justify-content:space-between;padding:0 .06em}
 .aa-ld-w small{font:500 clamp(13px,1.1vw,18px)/1.3 "Montserrat",system-ui,sans-serif;letter-spacing:0;color:rgba(255,255,255,.8);opacity:0;transition:opacity .3s ease .15s}
 .aa-ld-w.in small{opacity:1}.aa-ld-w.out small{opacity:0;transition-delay:0s}
@@ -985,6 +990,12 @@ html{scroll-behavior:auto}
 [data-aa="w"] .n3.n3-live .n3-i b{transform:none}
 [data-aa="w"] .n3.n3-live .n3-i .n3-p{transform:translateY(12px);filter:none}
 [data-aa="w"] .n3.n3-live .n3-i.on .n3-p{transform:none;transition:opacity .3s ease .12s,transform .5s cubic-bezier(.22,1,.36,1) .12s}
+</style>
+<style>
+/* aa-rev34: compact header button, one title colour system (ink + burgundy) */
+@media (prefers-reduced-motion:reduce){[data-aa="w"] .cv-w,[data-aa="w"] .cv-say,[data-aa="w"] .cv-me,[data-aa="w"] .cv-ai{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+@media (min-width:961px){[data-aa="w"] .hd .cta{width:auto!important;gap:22px;padding:0 28px!important;font-size:16px;font-weight:600}}
+[data-aa="w"] .bx-ct{color:#890149!important;--k2:#370f61}
 </style>
 <style>
 /* aa-rev27: slow heat wave over the closing titles (same idea as the hero) */
@@ -1047,7 +1058,7 @@ html{scroll-behavior:auto}
 <div class="ag-main">
 <h1 class="ag-t" id="w-ag-t" style="font-family: &quot;Montserrat&quot;"><span class="bx-hl"><span>What’s making</span></span><span class="bx-hl"><span>you <em class="ag-cyc">angry?</em></span></span></h1>
 
-<p class="ag-sub" style="line-height: 1.8">Tell us what isn’t working. Our strategist replies with how we’d fix it.</p><div class="ag-box cv">
+<p class="ag-sub" style="line-height: 1.8">Tell us what isn’t working. Get a quick first answer here, then a plan from our strategist by email.</p><div class="ag-box cv">
 <sc-if value="{{agAsk}}" hint-placeholder-val="{{true}}">
 <form class="cp" novalidate="" onSubmit="{{agGo}}">
 <label class="cp-field"><span class="ag-sr">Describe your problem</span><input class="ag-in cp-in" id="w-ag-q" type="text" autocomplete="off" placeholder=" "><span class="ag-ph" aria-hidden="true"></span></label>
@@ -1059,7 +1070,7 @@ html{scroll-behavior:auto}
 <div class="cv-log">
 <div class="cv-me"><p>{{agQ}}</p></div>
 <div class="cv-ai"><span class="cv-av" aria-hidden="true"><svg viewBox="0 0 95 82.26"><path fill="currentColor" d="M48.78 62.89L56.13 75.64L59.96 82.26L94.98 82.26L75.84 49.11L71.15 40.98L47.49 0L28.28 33.27L32.73 40.98L37.43 49.11L19.13 49.11L0 82.26L37.6 82.26L41.42 75.64Z"></path></svg></span><div class="cv-body">
-<sc-if value="{{agThink}}" hint-placeholder-val="{{false}}"><p class="cv-think">Thinking<span class="ag-dots"><i></i><i></i><i></i></span></p></sc-if>
+<sc-if value="{{agThink}}" hint-placeholder-val="{{false}}"><p class="cv-think">One moment<span class="ag-dots"><i></i><i></i><i></i></span></p></sc-if>
 <sc-if value="{{agMail}}" hint-placeholder-val="{{false}}"><p class="cv-say"><sc-for list="{{agWords}}" as="w" hint-placeholder-count="20"><span class="cv-w" style="--i: {{w.i}}">{{w.w}} </span></sc-for></p></sc-if>
 <sc-if value="{{agDone}}" hint-placeholder-val="{{false}}"><p class="cv-say"><sc-for list="{{agDoneWords}}" as="w" hint-placeholder-count="14"><span class="cv-w" style="--i: {{w.i}}; color: {{w.c}}">{{w.w}} </span></sc-for></p><button type="button" class="cv-again" onClick="{{agReset}}">Start a new request</button></sc-if>
 </div></div>
@@ -1142,8 +1153,8 @@ html{scroll-behavior:auto}
 <section data-spy="work" class="bx-sec bx-sep">
 <span id="w-work" style="position: absolute; top: -72px"></span>
 <div class="bx-head"><p class="bx-lab" data-rv="up"><span>Selected work</span></p></div>
-<div class="bx-list"><a class="bx-row bx-ln" data-rv="up" style="--d: 0" href="work-millennium-music-media.html"><span class="bx-rm"><b>Case study</b><span>More qualified leads from search, paid and email</span></span><span class="bx-rt" data-rv="zc">Lead generation</span><span class="bx-ry"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a><a class="bx-row bx-ln" data-rv="up" style="--d: 110" href="work-ilex-publications.html"><span class="bx-rm"><b>Case study</b><span>Paid search that pays for itself</span></span><span class="bx-rt" data-rv="zc">Pay-per-click</span><span class="bx-ry"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a><a class="bx-row bx-ln" data-rv="up" style="--d: 220" href="work-marc-kaufman-furs.html"><span class="bx-rm"><b>Case study</b><span>Showing up when buyers search for what you sell</span></span><span class="bx-rt" data-rv="zc">Search engine optimization</span><span class="bx-ry"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></div>
-<div class="bx-foot" data-rv="up" style="--d: 420"><a class="bx-more" href="work.html">See all 13 projects <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+<div class="bx-list"><a data-num="500K+" data-cap="people reached" class="bx-row bx-ln" data-rv="up" style="--d: 0" href="work-verizon-go90.html"><span class="bx-rm"><b>Influencer Marketing</b><span>500,000+ people reached on social media</span></span><span class="bx-rt" data-rv="zc">Verizon go90</span><span class="bx-ry"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a><a data-num="+105%" data-cap="revenue growth" class="bx-row bx-ln" data-rv="up" style="--d: 110" href="work-millennium-music-media.html"><span class="bx-rm"><b>Email Marketing</b><span>+105% revenue growth</span></span><span class="bx-rt" data-rv="zc">Millennium Music Media</span><span class="bx-ry"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a><a data-num="42%" data-cap="more electronic sales" class="bx-row bx-ln" data-rv="up" style="--d: 220" href="work-ilex-publications.html"><span class="bx-rm"><b>Pay-Per-Click</b><span>42% more electronic sales in the first month</span></span><span class="bx-rt" data-rv="zc">ILEX Publications</span><span class="bx-ry"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></div>
+<div class="bx-foot" data-rv="up" style="--d: 420"><a class="bx-more" href="work.html">See all case studies <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
 </section>
 
 <section data-spy="about" class="bx-sec">
@@ -1680,7 +1691,7 @@ if (n >= W.length) {
 var A = [48.78,62.89, 56.13,75.64, 59.96,82.26, 94.98,82.26, 75.84,49.11, 71.15,40.98, 47.49,0, 28.28,33.27, 32.73,40.98, 37.43,49.11, 19.13,49.11, 0,82.26, 37.6,82.26, 41.42,75.64], t0 = performance.now(), iw = window.innerWidth, ih = window.innerHeight, s1 = Math.hypot(iw, ih) / 2 / 15.2 * 1.15;
 d.style.pointerEvents = 'none';
 (function open(now) {
-var p = Math.min(1, (now - t0) / 1050), e = p * p, sc = .02 * Math.pow(s1 / .02, e), ox = 47.5 + 6.5 * e, oy = 45 - e, pts = [], i;
+var p = Math.min(1, (now - t0) / 900), e = p * p, sc = .02 * Math.pow(s1 / .02, e), ox = 47.5 + 6.5 * e, oy = 45 - e, pts = [], i;
 for (i = 0; i < A.length; i += 2) pts.push((iw / 2 + (A[i] - ox) * sc).toFixed(1) + 'px ' + (ih / 2 + (A[i + 1] - oy) * sc).toFixed(1) + 'px');
 d.style.clipPath = 'polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ' + pts.join(', ') + ', ' + pts[0] + ')';
 if (p < 1) requestAnimationFrame(open); else if (d.parentNode) d.parentNode.removeChild(d);
@@ -1691,8 +1702,8 @@ for (i = 0; i < t.length; i++) h += '<i style="--i:' + i + '">' + (t[i] === ' ' 
 w.className = 'aa-ld-w' + (n === W.length - 1 ? ' acc' : '');
 w.innerHTML = '<span class="t">' + h + '</span><span class="m"><small>00' + (n + 1) + '</small><small>\u00a9' + yr + '</small></span>';
 b.innerHTML = ''; b.appendChild(w); void w.offsetWidth; w.classList.add('in');
-setTimeout(function () { w.classList.remove('in'); w.classList.add('out'); }, 1150);
-setTimeout(function () { n++; show(); }, 1600);
+setTimeout(function () { w.classList.remove('in'); w.classList.add('out'); }, 640);
+setTimeout(function () { n++; show(); }, 880);
 }
 requestAnimationFrame(function () { requestAnimationFrame(show); });
 }

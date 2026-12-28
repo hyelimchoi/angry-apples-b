@@ -30,7 +30,7 @@
     });
   }
   if (!rm && 'IntersectionObserver' in window && root) {
-    [].forEach.call(root.querySelectorAll('.pg-h,.pg-h2,.fe-slg'), function (e) { split(e); if (e.hasAttribute('data-rv')) e.setAttribute('data-rv', 'zc'); });
+    [].forEach.call(root.querySelectorAll('.pg-h,.pg-h2,.fe-slg,.pg-scr .n'), function (e) { split(e); if (e.hasAttribute('data-rv')) e.setAttribute('data-rv', 'zc'); });
     [].forEach.call(root.querySelectorAll('.pg-row .t,.pg-next b'), function (e) { if (e.closest('[data-rv]')) { split(e); e.classList.add('fx'); } });
     root.classList.add('armed');
     var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -3% 0px' });
