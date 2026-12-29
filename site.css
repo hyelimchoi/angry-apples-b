@@ -1138,3 +1138,10 @@ html{scroll-behavior:auto}
 [data-aa="w"] .pg-scr .s3 svg{transition:transform .3s}[data-aa="w"] .pg-scr .s3:hover svg{transform:translateX(8px)}
 @media (max-width:960px){[data-aa="w"] .pg-2{grid-template-columns:1fr;row-gap:20px}[data-aa="w"] .pg-scr .s1 .n{font-size:min(29vw,calc(var(--fs) * 1.02))}[data-aa="w"] .pg-scr .s2{grid-template-columns:1fr 1fr}[data-aa="w"] .pg-scr .s2 .n{font-size:min(38px,11vw)}}
 [data-aa="w"] .pg-p{color:#1d1d1f}
+
+/* no mint fill on sub-page lists, neither while they appear nor on hover */
+.armed .pg-row::before,.armed .pg-row.in::before{display:none!important}
+[data-aa="w"] a.pg-row:hover,[data-aa="w"] a.pg-cell:hover,[data-aa="w"] .pg-next:hover{background:none;color:#890149}
+[data-aa="w"] a.pg-row:hover .m span{color:#4b4b52}
+[data-aa="w"] a.pg-row svg,[data-aa="w"] .pg-next svg{transition:transform .3s}[data-aa="w"] a.pg-row:hover svg,[data-aa="w"] .pg-next:hover svg{transform:translate(5px,-5px)}
+[data-aa="w"] .pg-chip:hover{background:#890149;border-color:#890149!important;color:#fff}
